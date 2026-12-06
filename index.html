@@ -814,7 +814,7 @@ function tf(it){
       });
       if (ok) score++; else missed.push(it);
       fb.className = 'fb ' + (ok ? 'ok' : 'no');
-      fb.innerHTML = (ok ? 'صح ✓ الإجابة ' + esc(it.answerAr) : 'غلط — الإجابة ' + esc(it.answerAr)) +
+      fb.innerHTML = (ok ? 'صح ✓' : 'مش صح — الإجابة الصح: ' + esc(it.answerAr)) +
         (it.explain ? '<span class="ex">' + esc(it.explain) + '</span>' : '');
       scoreEl.textContent = ar(score) + ' ✓';
       nb.disabled = false;
