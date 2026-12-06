@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06307D">
+<title>Normal Postpartum — مراجعة تفاعلية</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  min-height:100dvh;
+  background-color:#041F52;
+  background-image:
+    radial-gradient(900px 520px at 50% -8%, #1E56C4 0%, rgba(30,86,196,0) 62%),
+    radial-gradient(700px 420px at 100% 104%, rgba(231,193,95,.22) 0%, rgba(231,193,95,0) 58%),
+    linear-gradient(180deg,#06307D 0%,#041F52 100%);
+  background-attachment:fixed;
+  font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,"Noto Sans Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+  color:#fff;padding:20px 14px 44px;display:flex;justify-content:center;
+}
+.wrap{width:100%;max-width:520px}
+.kicker{font-size:12px;letter-spacing:.08em;color:#E7C15F;font-weight:700;opacity:.95}
+h1{margin:7px 0 0;font-size:25px;font-weight:800;letter-spacing:-.2px;line-height:1.25}
+.sub{margin:5px 0 18px;font-size:13px;color:rgba(255,255,255,.62)}
+.modes{display:flex;gap:6px;background:rgba(255,255,255,.08);padding:6px;border-radius:16px;border:1px solid rgba(255,255,255,.11)}
+.modes button{flex:1;border:0;background:transparent;color:rgba(255,255,255,.72);font-family:inherit;font-weight:700;font-size:14px;padding:11px 2px;border-radius:12px;cursor:pointer;transition:.22s}
+.modes button.on{background:linear-gradient(180deg,#F5DE9B,#E7C15F);color:#06307D;box-shadow:0 5px 16px rgba(231,193,95,.32)}
+.status{display:flex;justify-content:space-between;align-items:center;margin:18px 3px 9px;font-size:13.5px;color:rgba(255,255,255,.82);font-weight:600}
+.chip-score{background:rgba(231,193,95,.15);color:#F3D98A;border:1px solid rgba(231,193,95,.35);padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.bar{height:6px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#E7C15F,#F9EDC6);transition:width .38s cubic-bezier(.3,.9,.3,1)}
+.card{margin-top:16px;background:linear-gradient(180deg,#fff 0%,#FBFAF6 100%);border-radius:22px;padding:22px 20px 20px;box-shadow:0 20px 44px rgba(2,14,40,.38);animation:cin .3s ease both}
+@keyframes cin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.tag{display:inline-block;font-size:12px;font-weight:800;color:#8A6A18;background:#FBF0D2;border:1px solid #F0DFAE;padding:5px 11px;border-radius:9px;margin-bottom:14px}
+.q{direction:ltr;text-align:left;color:#0A2A63;font-size:clamp(17px,4.6vw,19.5px);line-height:1.52;font-weight:650;letter-spacing:-.1px}
+.reveal{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s cubic-bezier(.25,.85,.25,1),opacity .35s ease}
+.reveal.open{grid-template-rows:1fr;opacity:1}
+.revin{overflow:hidden}
+.albl{font-size:12px;font-weight:800;color:#1F7A4D;letter-spacing:.05em;margin:18px 0 9px}
+.ans{direction:ltr;text-align:left;color:#14213D;font-size:16px;line-height:1.72;white-space:pre-wrap;border-left:3px solid #E7C15F;padding-left:14px;margin-bottom:2px}
+.opts{margin-top:18px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;direction:ltr;text-align:left;background:#fff;border:1.6px solid #E6E4DC;border-radius:14px;padding:13px 14px;margin-top:10px;font-family:inherit;font-size:15.5px;line-height:1.45;color:#14213D;cursor:pointer;transition:.18s;font-weight:500}
+.opt .l{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#EDF0F7;color:#06307D;font-weight:800;font-size:13px;display:grid;place-items:center;transition:.18s}
+.opt.correct{border-color:#1F9D55;background:#ECF8F0}
+.opt.correct .l{background:#1F9D55;color:#fff}
+.opt.wrong{border-color:#D64545;background:#FDEEEE}
+.opt.wrong .l{background:#D64545;color:#fff}
+.opt[disabled]{cursor:default}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.tf button{border:1.6px solid #E6E4DC;background:#fff;border-radius:14px;padding:17px 8px;font-family:inherit;font-weight:800;font-size:17px;color:#06307D;cursor:pointer;transition:.18s}
+.tf button.correct{border-color:#1F9D55;background:#ECF8F0;color:#167A42}
+.tf button.wrong{border-color:#D64545;background:#FDEEEE;color:#B62E2E}
+.fb{margin-top:14px;font-size:15px;font-weight:800;border-radius:13px;padding:13px 15px;display:none;animation:cin .25s ease both}
+.fb.ok{display:block;background:#ECF8F0;color:#167A42;border:1px solid #BFE6CD}
+.fb.no{display:block;background:#FDEEEE;color:#B62E2E;border:1px solid #F3C9C9}
+.fb .ex{display:block;margin-top:7px;font-weight:500;font-size:14.5px;color:#3A4358;direction:ltr;text-align:left;line-height:1.6}
+.mq{color:#5A6478;font-size:13.5px;font-weight:700;margin-top:14px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;align-items:start}
+.cell{border:1.6px solid #E6E4DC;background:#fff;border-radius:14px;padding:13px 12px;font-family:inherit;font-size:14px;line-height:1.42;color:#14213D;text-align:left;direction:ltr;cursor:pointer;transition:.18s;font-weight:600}
+.cell.sel{border-color:#06307D;box-shadow:0 0 0 3px rgba(6,48,125,.15)}
+.cell.ok{border-color:#1F9D55;background:#ECF8F0;color:#167A42}
+.cell.no{border-color:#D64545;background:#FDEEEE;color:#B62E2E}
+.cell[disabled]{cursor:default}
+.actions{display:flex;gap:10px;margin-top:18px}
+.btn{flex:1;border:0;border-radius:14px;padding:15px 12px;font-family:inherit;font-weight:800;font-size:16px;cursor:pointer;transition:.2s}
+.btn.gold{background:linear-gradient(180deg,#F5DE9B,#E7C15F);color:#06307D;box-shadow:0 9px 22px rgba(231,193,95,.3)}
+.btn.navy{background:#06307D;color:#fff}
+.btn.ghost{background:transparent;border:1.6px solid rgba(6,48,125,.24);color:#06307D}
+.btn[disabled]{opacity:.4;cursor:default;box-shadow:none}
+.btn:active{transform:scale(.985)}
+.result{text-align:center;padding:34px 22px 26px}
+.big{font-size:46px;font-weight:800;color:#06307D;letter-spacing:-1px;line-height:1.1}
+.pct{margin-top:8px;font-size:15px;color:#5A6478;font-weight:600}
+.msg{margin-top:14px;font-size:14.5px;color:#8A6A18;font-weight:700}
+.result .actions{margin-top:24px;flex-direction:column}
+.foot{margin-top:18px;text-align:center;font-size:11.5px;color:rgba(255,255,255,.4);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">شابتر ٤ · NORMAL POSTPARTUM / PUERPERIUM</div>
+  <h1>مراجعة سريعة</h1>
+  <div class="sub">٥٤ سؤال من ملزمتك · اختبر نفسك</div>
+  <div class="modes">
+    <button data-mode="flash" class="on">بطاقات</button>
+    <button data-mode="mcq">اختيارات</button>
+    <button data-mode="tf">صح وغلط</button>
+  </div>
+  <div class="status"><span id="prog"></span><span class="chip-score" id="score"></span></div>
+  <div class="bar"><i id="fill"></i></div>
+  <div id="stage"></div>
+  <div class="foot">الأسئلة والإجابات زي ما هي في الملزمة، من غير تعديل</div>
+</div>
+<script>
+const DATA = [
+{
+"n": 1,
+"section": "I",
+"label": "المصطلح العلمي",
+"kind": "flash",
+"stem": "It is the uterine discharge coming through the vagina during the first 3–4 weeks of the postpartum period.",
+"answer": "Lochia."
+},
+{
+"n": 2,
+"section": "I",
+"label": "المصطلح العلمي",
+"kind": "flash",
+"stem": "Spasmodic colicky pain in the lower abdomen during early postpartum, due to vigorous contraction.",
+"answer": "Afterpains."
+},
+{
+"n": 1,
+"section": "II",
+"label": "تعريف",
+"kind": "flash",
+"stem": "Puerperium:",
+"answer": "It is the first 6 weeks (\"40 days\") following the birth of an infant in which the maternal body in general and genital organs in particular return to nearly pre-pregnancy state."
+},
+{
+"n": 2,
+"section": "II",
+"label": "تعريف",
+"kind": "flash",
+"stem": "Involution of the uterus:",
+"answer": "It refers to changes that reproductive organs, especially the uterus, undergo after childbirth to return to their nearly pre-pregnancy size and condition."
+},
+{
+"n": 3,
+"section": "II",
+"label": "تعريف",
+"kind": "flash",
+"stem": "Autolysis:",
+"answer": "(\"Self-digestion\"): The protein material of the muscle fibers is broken down by certain enzymes (\"proteolytic enzymes\") and absorbed in the bloodstream, and excreted by the kidneys in the urine."
+},
+{
+"n": 4,
+"section": "II",
+"label": "تعريف",
+"kind": "flash",
+"stem": "Ischemia (in uterine involution):",
+"answer": "(\"Decreased blood supply\"): Contraction and retraction of the uterine muscle fibers compress the blood vessels and reduce the blood supply to the uterus; the old blood vessels become obliterated by thrombosis and undergo degenerative changes."
+},
+{
+"n": 5,
+"section": "II",
+"label": "تعريف",
+"kind": "flash",
+"stem": "Lochia:",
+"answer": "It is the uterine discharge coming through the vagina during the first 3–4 weeks postpartum; it is alkaline in reaction and contains blood, fibrin, leukocytes, dead decidual tissue, vaginal cells, and numerous nonpathogenic bacteria."
+},
+{
+"n": 6,
+"section": "II",
+"label": "تعريف",
+"kind": "flash",
+"stem": "Lochia rubra:",
+"answer": "Discharge red in color due to the presence of a fair amount of blood, shreds of the deciduas, large amount of chorion, amniotic fluid, lanugo hair, and vernix caseosa (lasts from the 1st postpartum day to the 4th day, and sometimes to the 7th day)."
+},
+{
+"n": 7,
+"section": "II",
+"label": "تعريف",
+"kind": "flash",
+"stem": "Lochia serosa:",
+"answer": "Pinkish-yellow discharge containing less blood and more serum (extends for another 3 to 4 days)."
+},
+{
+"n": 8,
+"section": "II",
+"label": "تعريف",
+"kind": "flash",
+"stem": "Lochia alba:",
+"answer": "Creamy or white colored discharge containing leukocytes and mucus (remains at the 10th day postpartum)."
+},
+{
+"n": 1,
+"section": "III",
+"label": "أكمل",
+"kind": "flash",
+"stem": "Puerperium is divided into...............,..............., and...............",
+"answer": "Immediate postpartum (first 24 hours), early postpartum (first week), and late postpartum (from second week till end of six weeks)."
+},
+{
+"n": 2,
+"section": "III",
+"label": "أكمل",
+"kind": "flash",
+"stem": "Involution of the uterus occurs by two processes:............... and...............",
+"answer": "Autolysis (\"self-digestion\") and Ischemia (\"decreased blood supply\")."
+},
+{
+"n": 3,
+"section": "III",
+"label": "أكمل",
+"kind": "flash",
+"stem": "Endometrial regeneration is completed by about............... weeks, except for the............... where regeneration is not complete until............... weeks.",
+"answer": "3 weeks; placental site; 6 weeks."
+},
+{
+"n": 4,
+"section": "III",
+"label": "أكمل",
+"kind": "flash",
+"stem": "Immediately following delivery, the size of the uterus is as large as a............... and can be palpated...............; within an hour the uterus weighs approximately............... g; within a week the weight decreases to about............... g; and at 6 weeks the uterus weighs............... g.",
+"answer": "grapefruit; midway between the symphysis pubis and umbilicus; 1000 g; 500 g; 60 g."
+},
+{
+"n": 5,
+"section": "III",
+"label": "أكمل",
+"kind": "flash",
+"stem": "After 24 hours, the fundus begins to descend by approximately............... per day, so by the............... day it is in the pelvic cavity.",
+"answer": "1 cm (or one fingerbreadth); 10th."
+},
+{
+"n": 6,
+"section": "III",
+"label": "أكمل",
+"kind": "flash",
+"stem": "Types of lochia are...............,..............., and................",
+"answer": "Lochia rubra, Lochia serosa, and Lochia alba."
+},
+{
+"n": 7,
+"section": "III",
+"label": "أكمل",
+"kind": "flash",
+"stem": "Danger signs during the postpartum period for the mother include:",
+"answer": "1. Excessive bleeding.\n  2. Foul-smelling vaginal discharge.\n  3. Fever with or without chills.\n  4. Severe abdominal pain.\n  5. Excessive tiredness or breathlessness.\n  6. Swollen hands, face, and legs with severe headaches or blurred vision.\n  7. Painful, engorged breasts or sore, cracked, bleeding nipples."
+},
+{
+"n": 8,
+"section": "III",
+"label": "أكمل",
+"kind": "flash",
+"stem": "Danger signs during the postpartum period for the baby include:",
+"answer": "1. Fever (above 38°C).\n  2. Low body temperature (below 35.5°C).\n  3. Fast breathing (more than 60 breaths per minute).\n  4. Severe diarrhea or constipation.\n  5. Repeated vomiting, especially projectile vomiting.\n  6. Bleeding or offensive odor from the site of the cord."
+},
+{
+"n": 9,
+"section": "III",
+"label": "أكمل",
+"kind": "flash",
+"stem": "For sufficient rest and sleep during postpartum, the mother takes............... hours at night +............... hours nap.",
+"answer": "8 hours; 2 hours."
+},
+{
+"n": 10,
+"section": "III",
+"label": "أكمل",
+"kind": "flash",
+"stem": "Postpartum diet should be high in protein, providing............... cal/day and fluids............... L.",
+"answer": "3000–3500; 2.5–3."
+},
+{
+"n": 11,
+"section": "III",
+"label": "أكمل",
+"kind": "flash",
+"stem": "Benefits of breastfeeding for the mother are...............,...............,...............,..............., and................",
+"answer": "Uterine involution, bonding, cost-effective, prevents cancer, and natural contraception."
+},
+{
+"n": 12,
+"section": "III",
+"label": "أكمل",
+"kind": "flash",
+"stem": "Benefits of breastfeeding for the baby include:",
+"answer": "Immunity, easy digestion, less allergy, and better calcium absorption."
+},
+{
+"n": 1,
+"section": "IV",
+"label": "اختيارات",
+"kind": "mcq",
+"stem": "The puerperium period is:",
+"options": [
+{
+"l": "a",
+"t": "The first 7 weeks following the birth of an infant",
+"c": false
+},
+{
+"l": "b",
+"t": "The first 6 weeks following the birth of an infant",
+"c": true
+},
+{
+"l": "c",
+"t": "The first 8 weeks following the birth of an infant",
+"c": false
+},
+{
+"l": "d",
+"t": "The first 5 weeks following the birth of an infant",
+"c": false
+}
+],
+"answer": "b"
+},
+{
+"n": 2,
+"section": "IV",
+"label": "اختيارات",
+"kind": "mcq",
+"stem": "Puerperium period is:",
+"options": [
+{
+"l": "a",
+"t": "Soon after birth of baby",
+"c": false
+},
+{
+"l": "b",
+"t": "Soon after placental separation to 5 days",
+"c": false
+},
+{
+"l": "c",
+"t": "Soon after placental separation to 6 weeks",
+"c": true
+},
+{
+"l": "d",
+"t": "None of the above",
+"c": false
+}
+],
+"answer": "c"
+},
+{
+"n": 3,
+"section": "IV",
+"label": "اختيارات",
+"kind": "mcq",
+"stem": "Lochia alba remains:",
+"options": [
+{
+"l": "a",
+"t": "10th day",
+"c": true
+},
+{
+"l": "b",
+"t": "4th day",
+"c": false
+},
+{
+"l": "c",
+"t": "3rd day",
+"c": false
+}
+],
+"answer": "a"
+},
+{
+"n": 4,
+"section": "IV",
+"label": "اختيارات",
+"kind": "mcq",
+"stem": "Characteristics of lochia serosa are:",
+"options": [
+{
+"l": "a",
+"t": "Pinkish yellow discharge",
+"c": true
+},
+{
+"l": "b",
+"t": "Creamy or white colored",
+"c": false
+},
+{
+"l": "c",
+"t": "Red in color",
+"c": false
+},
+{
+"l": "d",
+"t": "Lasts from the 1st to 4th postpartum days",
+"c": false
+}
+],
+"answer": "a"
+},
+{
+"n": 5,
+"section": "IV",
+"label": "اختيارات",
+"kind": "mcq",
+"stem": "Danger signs during the post-partum period for the mother include the following except:",
+"options": [
+{
+"l": "a",
+"t": "Foul-smelling vaginal discharge",
+"c": false
+},
+{
+"l": "b",
+"t": "Excessive vaginal bleeding",
+"c": false
+},
+{
+"l": "c",
+"t": "Severe diarrhea or constipation",
+"c": true
+},
+{
+"l": "d",
+"t": "Severe abdominal pain",
+"c": false
+}
+],
+"note": "this is a danger sign for the baby",
+"answer": "c"
+},
+{
+"n": 6,
+"section": "IV",
+"label": "اختيارات",
+"kind": "mcq",
+"stem": "A nurse is teaching a postpartum client about breastfeeding; which of the following instructions should the nurse include?",
+"options": [
+{
+"l": "a",
+"t": "The diet should include additional fluids",
+"c": true
+},
+{
+"l": "b",
+"t": "Prenatal vitamins should be discontinued",
+"c": false
+},
+{
+"l": "c",
+"t": "Soap should be used to cleanse the breasts",
+"c": false
+},
+{
+"l": "d",
+"t": "Birth control measures are unnecessary while breastfeeding",
+"c": false
+}
+],
+"answer": "a"
+},
+{
+"n": 7,
+"section": "IV",
+"label": "اختيارات",
+"kind": "mcq",
+"stem": "The position of postpartum women must be prevented:",
+"options": [
+{
+"l": "a",
+"t": "Supine",
+"c": true
+},
+{
+"l": "b",
+"t": "Lateral",
+"c": false
+}
+],
+"answer": "a"
+},
+{
+"n": 1,
+"section": "V",
+"label": "صح وغلط",
+"kind": "tf",
+"stem": "Complete involution of the uterus is done (occurs) immediately after labor.",
+"answer": "False",
+"answerAr": "غلط",
+"explain": "(It takes about 6 weeks)."
+},
+{
+"n": 2,
+"section": "V",
+"label": "صح وغلط",
+"kind": "tf",
+"stem": "Involution of the uterus is completed within the 1st 48 hours / 18 hrs after delivery.",
+"answer": "False",
+"answerAr": "غلط",
+"explain": ""
+},
+{
+"n": 3,
+"section": "V",
+"label": "صح وغلط",
+"kind": "tf",
+"stem": "Postpartum exercises will strengthen the pelvic floor and help to prevent uterine prolapse in later life.",
+"answer": "True",
+"answerAr": "صح",
+"explain": ""
+},
+{
+"n": 4,
+"section": "V",
+"label": "صح وغلط",
+"kind": "tf",
+"stem": "Depression in the early postnatal period is due to sudden changes in hormone levels.",
+"answer": "True",
+"answerAr": "صح",
+"explain": ""
+},
+{
+"n": 5,
+"section": "V",
+"label": "صح وغلط",
+"kind": "tf",
+"stem": "A positive hormone sign during pregnancy indicates the presence of subinvolution.",
+"answer": "False",
+"answerAr": "غلط",
+"explain": ""
+},
+{
+"n": 6,
+"section": "V",
+"label": "صح وغلط",
+"kind": "tf",
+"stem": "Lochia color changes from red to white at the end of the puerperium.",
+"answer": "True",
+"answerAr": "صح",
+"explain": ""
+},
+{
+"n": 7,
+"section": "V",
+"label": "صح وغلط",
+"kind": "tf",
+"stem": "Blood volume loss is about 1000 ml in vaginal delivery but 500 ml in cesarean birth.",
+"answer": "False",
+"answerAr": "غلط",
+"explain": ""
+},
+{
+"n": 8,
+"section": "V",
+"label": "صح وغلط",
+"kind": "tf",
+"stem": "Lochia is alkaline in reaction.",
+"answer": "True",
+"answerAr": "صح",
+"explain": ""
+},
+{
+"n": 9,
+"section": "V",
+"label": "صح وغلط",
+"kind": "tf",
+"stem": "Immediately after birth, the fundus can be palpated just above the symphysis pubis.",
+"answer": "False",
+"answerAr": "غلط",
+"explain": "(It is palpated midway between the symphysis pubis and umbilicus)."
+},
+{
+"n": 10,
+"section": "V",
+"label": "صح وغلط",
+"kind": "tf",
+"stem": "Immediately after delivery, the fundal level should be above the umbilical level.",
+"answer": "False",
+"answerAr": "غلط",
+"explain": ""
+},
+{
+"n": 11,
+"section": "V",
+"label": "صح وغلط",
+"kind": "tf",
+"stem": "Immediately following delivery, the size of the uterus is as large as a grapefruit and can be palpated at the symphysis pubis.",
+"answer": "False",
+"answerAr": "غلط",
+"explain": "(It is palpated midway between the symphysis pubis and umbilicus)."
+},
+{
+"n": 12,
+"section": "V",
+"label": "صح وغلط",
+"kind": "tf",
+"stem": "In the post-partum period, menstruation is generally profuse and prolonged.",
+"answer": "True",
+"answerAr": "صح",
+"explain": ""
+},
+{
+"n": 13,
+"section": "V",
+"label": "صح وغلط",
+"kind": "tf",
+"stem": "Lochia alba is a pinkish-yellow discharge containing less blood.",
+"answer": "False",
+"answerAr": "غلط",
+"explain": "(Pinkish-yellow is lochia serosa; lochia alba is creamy/white)."
+},
+{
+"n": 14,
+"section": "V",
+"label": "صح وغلط",
+"kind": "tf",
+"stem": "Lochia alba is a red creamy vaginal discharge at the end of puerperium.",
+"answer": "False",
+"answerAr": "غلط",
+"explain": ""
+},
+{
+"n": 15,
+"section": "V",
+"label": "صح وغلط",
+"kind": "tf",
+"stem": "In a lactating mother, menstruation resumes within 7 to 9 weeks after delivery.",
+"answer": "False",
+"answerAr": "غلط",
+"explain": ""
+},
+{
+"n": 16,
+"section": "V",
+"label": "صح وغلط",
+"kind": "tf",
+"stem": "In lactating mothers, menstruation usually reappears not earlier than 3–4 months.",
+"answer": "True",
+"answerAr": "صح",
+"explain": ""
+},
+{
+"n": 17,
+"section": "V",
+"label": "صح وغلط",
+"kind": "tf",
+"stem": "During postpartum, endometrial regeneration is completed by 1st week.",
+"answer": "False",
+"answerAr": "غلط",
+"explain": "(Completed by about 3 weeks, except placental site until 6 weeks)."
+},
+{
+"n": 18,
+"section": "V",
+"label": "صح وغلط",
+"kind": "tf",
+"stem": "During postpartum, vaginal rugae reappears in the third week.",
+"answer": "True",
+"answerAr": "صح",
+"explain": ""
+},
+{
+"n": 19,
+"section": "V",
+"label": "صح وغلط",
+"kind": "tf",
+"stem": "Early postpartum period means the first 24 hours after delivery.",
+"answer": "False",
+"answerAr": "غلط",
+"explain": "(First 24 hours is immediate postpartum; early postpartum is the first week)."
+},
+{
+"n": 20,
+"section": "V",
+"label": "صح وغلط",
+"kind": "tf",
+"stem": "During postpartum, there is tendency to atony of the gastrointestinal tract.",
+"answer": "True",
+"answerAr": "صح",
+"explain": ""
+},
+{
+"n": 21,
+"section": "V",
+"label": "صح وغلط",
+"kind": "tf",
+"stem": "During the first 8 hrs after labor, the mother is allowed to sleep in any comfortable position.",
+"answer": "True",
+"answerAr": "صح",
+"explain": ""
+},
+{
+"n": 22,
+"section": "V",
+"label": "صح وغلط",
+"kind": "tf",
+"stem": "Care of the newborn is one of the nursing cares during postpartum period.",
+"answer": "True",
+"answerAr": "صح",
+"explain": ""
+},
+{
+"n": 1,
+"section": "VI",
+"label": "توصيل",
+"kind": "flash",
+"stem": "Lochia serosa:",
+"answer": "• Match: Pinkish yellow discharge containing less blood and more serum.",
+"term": "Lochia serosa",
+"def": "Pinkish yellow discharge containing less blood and more serum."
+},
+{
+"n": 1,
+"section": "VII",
+"label": "شرح قصير",
+"kind": "flash",
+"stem": "Nursing care of mother during the postpartum period:",
+"answer": "• Immediate care of the mother:\n  • Observation and recording: Check vital signs twice daily (temperature ≥ 38°C for 2 days indicates puerperal infection; bradycardia is normal); palpate uterus daily for firmness and involution (about 1 cm/day); examine breasts for tension, consistency, infection, and nipples; inspect perineum and sutures for redness, edema, or gapping; check lochia color, amount, odor, and consistency; record urine output first 24 hrs; examine legs for pain and edema; assess emotional state for postpartum blues.\n  • Rest and sleep: 8 hrs at night + 2 hrs nap.\n  • Diet: High protein, 3000–3500 cal/day, fluids 2.5–3 L.\n  • Hygiene: Daily shower, perineal care with antiseptic, inspect sutures, breast care before/after feeding.\n  • Breastfeeding: Explain benefits for baby and mother.\n  • Positioning: Any comfortable position first 8 hrs, then prone/lateral; sitting helps lochia drainage.\n  • Postnatal exercises: Breathing exercises and pelvic floor (Kegel) exercises to promote circulation, prevent thrombosis, and restore muscle tone.\n• Late care of the mother (Health education & counseling):\n  • Breastfeeding technique and position; postnatal exercise, hygiene, rest, sleep, and nutrition; care of the baby."
+},
+{
+"n": 2,
+"section": "VII",
+"label": "شرح قصير",
+"kind": "flash",
+"stem": "Nursing care of newborn during the postpartum period:",
+"answer": "• Observing the general condition.\n• Observe temperature, skin color, newborn rash, and jaundice.\n• Cleanliness, handling, clothing, cord care, feeding, bonding, diapering, circumcision of male infant, immunization, and weaning.\n• Monitor stool & voiding (6 or more voids/day).\n• Ensure adequate hours of sleep and protect from environmental hazards.\n• Encourage early skin-to-skin contact, bonding, and attachment."
+}
+];
+const AR = '٠١٢٣٤٥٦٧٨٩';
+const ar = n => String(n).replace(/\d/g, d => AR[+d]);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const stage = document.getElementById('stage');
+const progEl = document.getElementById('prog');
+const scoreEl = document.getElementById('score');
+const fillEl = document.getElementById('fill');
+let mode='flash', queue=[], i=0, score=0, missed=[], answered=false;
+
+function byMode(m){ return DATA.filter(d => d.kind === m); }
+
+function start(m, list){
+  mode = m;
+  document.querySelectorAll('.modes button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+  queue = list ? list.slice() : byMode(m);
+  i = 0; score = 0; missed = [];
+  render();
+}
+
+function head(){
+  progEl.textContent = 'سؤال ' + ar(i+1) + ' من ' + ar(queue.length);
+  scoreEl.textContent = ar(score) + ' ✓';
+  fillEl.style.width = (i / queue.length * 100) + '%';
+}
+
+function flash(it){
+  answered = false;
+  stage.innerHTML =
+    '<div class="card"><span class="tag">' + esc(it.label) + '</span>' +
+    '<div class="q">' + esc(it.stem) + '</div>' +
+    '<div class="reveal" id="rev"><div class="revin"><div class="albl">الإجابة النموذجية</div>' +
+    '<div class="ans">' + esc(it.answer) + '</div></div></div>' +
+    '<div class="actions" id="act"><button class="btn gold" id="show">إظهار الإجابة</button></div></div>';
+  document.getElementById('show').onclick = () => {
+    if (answered) return;
+    answered = true;
+    document.getElementById('rev').classList.add('open');
+    document.getElementById('act').innerHTML =
+      '<button class="btn ghost" id="no">أراجعها ↻</button><button class="btn gold" id="yes">عرفتها ✓</button>';
+    document.getElementById('no').onclick = () => { missed.push(it); next(); };
+    document.getElementById('yes').onclick = () => { score++; next(); };
+  };
+}
+
+function mcq(it){
+  answered = false;
+  const opts = it.options.map(o =>
+    '<button class="opt" data-l="' + o.l + '"><span class="l">' + o.l + '</span><span>' + esc(o.t) + '</span></button>').join('');
+  stage.innerHTML =
+    '<div class="card"><span class="tag">اختيار من متعدد</span>' +
+    '<div class="q">' + esc(it.stem) + '</div>' +
+    '<div class="opts">' + opts + '</div>' +
+    '<div class="fb" id="fb"></div>' +
+    '<div class="actions"><button class="btn navy" id="next" disabled>التالي ›</button></div></div>';
+  const fb = document.getElementById('fb');
+  const nb = document.getElementById('next');
+  nb.onclick = next;
+  stage.querySelectorAll('.opt').forEach(b => {
+    b.onclick = () => {
+      if (answered) return;
+      answered = true;
+      const pick = b.dataset.l;
+      const ok = pick === it.answer;
+      stage.querySelectorAll('.opt').forEach(x => {
+        x.disabled = true;
+        if (x.dataset.l === it.answer) x.classList.add('correct');
+        else if (x.dataset.l === pick) x.classList.add('wrong');
+      });
+      if (ok) score++; else missed.push(it);
+      fb.className = 'fb ' + (ok ? 'ok' : 'no');
+      fb.innerHTML = (ok ? 'صح ✓' : 'غلط — الصح ' + esc(it.answer).toUpperCase()) +
+        (it.note ? '<span class="ex">' + esc(it.note) + '</span>' : '');
+      scoreEl.textContent = ar(score) + ' ✓';
+      nb.disabled = false;
+    };
+  });
+}
+
+function tf(it){
+  answered = false;
+  stage.innerHTML =
+    '<div class="card"><span class="tag">صح أم خطأ</span>' +
+    '<div class="q">' + esc(it.stem) + '</div>' +
+    '<div class="tf"><button data-v="صح">صح</button><button data-v="غلط">غلط</button></div>' +
+    '<div class="fb" id="fb"></div>' +
+    '<div class="actions"><button class="btn navy" id="next" disabled>التالي ›</button></div></div>';
+  const fb = document.getElementById('fb');
+  const nb = document.getElementById('next');
+  nb.onclick = next;
+  stage.querySelectorAll('.tf button').forEach(b => {
+    b.onclick = () => {
+      if (answered) return;
+      answered = true;
+      const ok = b.dataset.v === it.answerAr;
+      stage.querySelectorAll('.tf button').forEach(x => {
+        x.disabled = true;
+        if (x.dataset.v === it.answerAr) x.classList.add('correct');
+        else if (x === b) x.classList.add('wrong');
+      });
+      if (ok) score++; else missed.push(it);
+      fb.className = 'fb ' + (ok ? 'ok' : 'no');
+      fb.innerHTML = (ok ? 'صح ✓ الإجابة ' + esc(it.answerAr) : 'غلط — الإجابة ' + esc(it.answerAr)) +
+        (it.explain ? '<span class="ex">' + esc(it.explain) + '</span>' : '');
+      scoreEl.textContent = ar(score) + ' ✓';
+      nb.disabled = false;
+    };
+  });
+}
+
+function match(it){
+  answered = false;
+  const defs = [it.def];
+  const order = defs.map((d, k) => k);
+  for (let k = order.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); const t = order[k]; order[k] = order[j]; order[j] = t; }
+  stage.innerHTML =
+    '<div class="card"><span class="tag">توصيل</span>' +
+    '<div class="mq">دوس على المصطلح، وبعدين على التعريف اللي يخصه</div>' +
+    '<div class="match"><button class="cell t" data-i="0">' + esc(it.term) + '</button>' +
+    order.map(k => '<button class="cell d" data-i="' + k + '">' + esc(defs[k]) + '</button>').join('') +
+    '</div><div class="fb" id="fb"></div>' +
+    '<div class="actions"><button class="btn navy" id="next" disabled>التالي ›</button></div></div>';
+  const fb = document.getElementById('fb');
+  const nb = document.getElementById('next');
+  nb.onclick = next;
+  let selT = null, selD = null;
+  const cells = Array.prototype.slice.call(stage.querySelectorAll('.cell'));
+  function check(){
+    const t = selT, d = selD; selT = selD = null;
+    t.classList.remove('sel'); d.classList.remove('sel');
+    if (t.dataset.i === d.dataset.i) {
+      answered = true;
+      t.classList.add('ok'); d.classList.add('ok');
+      cells.forEach(x => { x.disabled = true; });
+      score++;
+      scoreEl.textContent = ar(score) + ' ✓';
+      fb.className = 'fb ok'; fb.textContent = 'صح ✓';
+      nb.disabled = false;
+    } else {
+      t.classList.add('no'); d.classList.add('no');
+      fb.className = 'fb no'; fb.textContent = 'غلط — جرّب تاني';
+      setTimeout(() => { t.classList.remove('no'); d.classList.remove('no'); fb.className = 'fb'; }, 750);
+    }
+  }
+  cells.forEach(c => {
+    c.onclick = () => {
+      if (answered || c.disabled) return;
+      if (c.classList.contains('t')) { if (selT) selT.classList.remove('sel'); selT = c; }
+      else { if (selD) selD.classList.remove('sel'); selD = c; }
+      c.classList.add('sel');
+      if (selT && selD) check();
+    };
+  });
+}
+
+function next(){ i++; render(); }
+
+function render(){
+  if (i >= queue.length) return result();
+  head();
+  const it = queue[i];
+  if (it.kind === 'flash') { if (it.section === 'VI') match(it); else flash(it); }
+  else if (it.kind === 'mcq') mcq(it);
+  else tf(it);
+}
+
+function result(){
+  progEl.textContent = 'خلصت';
+  fillEl.style.width = '100%';
+  const total = queue.length;
+  const pct = Math.round(score / total * 100);
+  const msg = pct >= 90 ? 'جاهز للامتحان يا عمدة' : pct >= 70 ? 'كويس، راجع الغلط بس' : 'محتاج لفة تانية على الملزمة';
+  stage.innerHTML =
+    '<div class="card result"><div class="big">' + ar(score) + ' / ' + ar(total) + '</div>' +
+    '<div class="pct">' + ar(pct) + '٪ صح</div>' +
+    '<div class="msg">' + msg + '</div>' +
+    '<div class="actions"><button class="btn gold" id="again">رجّع من الأول</button>' +
+    (missed.length ? '<button class="btn ghost" id="redo">راجع الغلط بس (' + ar(missed.length) + ')</button>' : '') +
+    '</div></div>';
+  document.getElementById('again').onclick = () => start(mode);
+  const rd = document.getElementById('redo');
+  if (rd) rd.onclick = () => start(mode, missed);
+}
+
+document.querySelectorAll('.modes button').forEach(b => {
+  b.onclick = () => start(b.dataset.mode);
+});
+start('flash');
+</script>
+</body>
+</html>
